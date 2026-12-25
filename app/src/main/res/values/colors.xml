@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0D1117</color>
+    <color name="card_dark">#161B22</color>
+    <color name="watch_frame">#101820</color>
+    <color name="border_subtle">#2A3340</color>
+    <color name="text_primary">#F0F6FC</color>
+    <color name="text_secondary">#9BA7B4</color>
+    <color name="accent_cyan">#00E5FF</color>
+    <color name="accent_green">#00E676</color>
+</resources>
