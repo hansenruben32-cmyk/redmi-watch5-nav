@@ -1,0 +1,38 @@
+name: Build RedmiNav APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Run Unit Tests & Build Debug APK
+        run: gradle testDebugUnitTest assembleDebug --no-daemon
+
+      - name: Upload redmi-watch5-nav.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: redmi-watch5-nav-apk
+          path: app/build/outputs/apk/debug/redmi-watch5-nav.apk
+          if-no-files-found: error
